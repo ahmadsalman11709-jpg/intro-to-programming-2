@@ -1,0 +1,66 @@
+# Vending Machine Program
+
+def display_menu(items):
+    print("\n--- AVAILABLE ITEMS ---")
+    for code, item in items.items():
+        print(f"{code}: {item['name']} - AED {item['price']:.2f} (Stock: {item['stock']})")
+
+def main():
+    items = {
+        "A1": {"name": "Water", "price": 2.00, "stock": 5},
+        "A2": {"name": "Cola", "price": 3.00, "stock": 5},
+        "B1": {"name": "Chips", "price": 2.50, "stock": 4},
+        "B2": {"name": "Chocolate", "price": 4.00, "stock": 3},
+        "C1": {"name": "Energy Drink", "price": 6.00, "stock": 3},
+        "C2": {"name": "Protein Bar", "price": 8.00, "stock": 2},
+        "D1": {"name": "Premium Coffee", "price": 10.00, "stock": 2}
+    }
+
+    print("Welcome to the Vending Machine")
+
+    while True:
+        # Ask for money first
+        total_money = float(input("\nInsert money (AED): "))
+
+        # Display items
+        display_menu(items)
+
+        # Item selection loop
+        while True:
+            code = input("Enter item code: ").upper()
+
+            if code not in items:
+                print("Invalid selection. Please choose another item.")
+                continue
+
+            if items[code]["stock"] == 0:
+                print("Item out of stock. Please choose another item.")
+                continue
+
+            # Valid and in stock
+            break
+
+        price = items[code]["price"]
+
+        # Ask for more money if not enough
+        while total_money < price:
+            remaining = price - total_money
+            total_money += float(input(f"Insufficient funds. Insert AED {remaining:.2f} more: "))
+
+        # Dispense item
+        items[code]["stock"] -= 1
+        print(f"\nDispensing {items[code]['name']}")
+
+        # Return remaining change
+        change = total_money - price
+        print(f"Your change is AED {change:.2f}")
+
+        # Buy another item?
+        again = input("\nBuy another item? (Y/N): ").upper()
+        if again != "Y":
+            print("Thank you for using the vending machine.")
+            break
+
+
+if __name__ == "__main__":
+    main()
